@@ -1,0 +1,143 @@
+@model IEnumerable<QLDIENTHOAI.Models.NguoiDung>
+
+@{
+    ViewData["Title"] = "Quản Lý Người Dùng";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="card-title mb-0">
+                            <i class="fa fa-users mr-2"></i>
+                            Danh Sách Người Dùng
+                        </h4>
+                        <p class="card-category mb-0">Quản lý tất cả người dùng trong hệ thống</p>
+                    </div>
+                    <div>
+                        <a href="@Url.Action("Create", "User")" class="btn btn-primary btn-sm">
+                            <i class="fa fa-plus mr-2"></i>
+                            Thêm Người Dùng
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="text-primary">
+                                <tr>
+                                    <th class="text-center">STT</th>
+                                    <th>Ảnh</th>
+                                    <th>Họ Tên</th>
+                                    <th>Email</th>
+                                    <th>Số Điện Thoại</th>
+                                    <th>Ngày Sinh</th>
+                                    <th>Giới Tính</th>
+                                    <th>Loại Người Dùng</th>
+                                    <th class="text-center">Thao Tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ int stt = 1; }
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="text-center">
+                                            <span class="badge badge-secondary">@stt</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="avatar-container">
+                                                @if (!string.IsNullOrEmpty(item.Anh))
+                                                {
+                                                    <img src="@item.Anh" class="avatar" alt="@item.FullName" 
+                                                         style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                                }
+                                                else
+                                                {
+                                                    <img src="~/img/avatar.png" class="avatar" alt="@item.FullName"
+                                                         style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                                                }
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="my-auto">
+                                                <h6 class="mb-0 text-sm font-weight-bold">@Html.DisplayFor(modelItem => item.FullName)</h6>
+                                                <p class="text-xs text-muted mb-0">ID: @Html.DisplayFor(modelItem => item.UserId)</p>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="text-primary">@Html.DisplayFor(modelItem => item.Email)</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-info">@Html.DisplayFor(modelItem => item.Phone)</span>
+                                        </td>
+                                        <td>
+                                            <span class="text-muted">@item.Ngaysinh.ToString("dd/MM/yyyy")</span>
+                                        </td>
+                                        <td>
+                                            @if (item.GioiTinh)
+                                            {
+                                                <span class="badge badge-primary">Nam</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-success">Nữ</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.LoaiNguoiDung == "Admin")
+                                            {
+                                                <span class="badge badge-danger">Admin</span>
+                                            }
+                                            else if (item.LoaiNguoiDung == "Nhan vien")
+                                            {
+                                                <span class="badge badge-warning">Nhân viên</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">Chỉ xem</span>
+                                            }
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.UserId" 
+                                                   class="btn btn-info btn-sm" title="Xem chi tiết">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@item.UserId" 
+                                                   class="btn btn-warning btn-sm" title="Chỉnh sửa">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.UserId" 
+                                                   class="btn btn-danger btn-sm" title="Xóa người dùng"
+                                                   onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này không?')">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    stt++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center">
+                        <div class="empty-state">
+                            <i class="fa fa-users fa-5x text-muted mb-3"></i>
+                            <h3>Chưa có người dùng nào</h3>
+                            <p class="text-muted">Hệ thống chưa có người dùng nào trong cơ sở dữ liệu.</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

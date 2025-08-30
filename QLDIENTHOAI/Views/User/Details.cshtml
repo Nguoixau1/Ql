@@ -1,0 +1,118 @@
+@model QLDIENTHOAI.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Chi Tiết Người Dùng";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="fa fa-user mr-2"></i>
+                    Chi Tiết Người Dùng
+                </h4>
+                <p class="card-category">Thông tin chi tiết của người dùng</p>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="profile-image">
+                            @if (!string.IsNullOrEmpty(Model.Anh))
+                            {
+                                <img src="@Model.Anh" class="img-fluid rounded-circle" alt="@Model.FullName" 
+                                     style="width: 150px; height: 150px; object-fit: cover; border: 5px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                            }
+                            else
+                            {
+                                <img src="~/img/avatar.png" class="img-fluid rounded-circle" alt="@Model.FullName"
+                                     style="width: 150px; height: 150px; object-fit: cover; border: 5px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Họ Tên:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.FullName)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Email:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.Email)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Số Điện Thoại:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.Phone)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Ngày Sinh:</label>
+                                    <p class="form-control-static">@Model.Ngaysinh.ToString("dd/MM/yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Giới Tính:</label>
+                                    <p class="form-control-static">
+                                        @if (Model.GioiTinh)
+                                        {
+                                            <span class="badge badge-primary">Nam</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-success">Nữ</span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">ID Người Dùng:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.UserId)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Địa Chỉ:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.Diachi)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mt-4">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fa fa-arrow-left"></i> Quay Lại Danh Sách
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model.UserId" class="btn btn-warning">
+                                <i class="fa fa-edit"></i> Chỉnh Sửa
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.UserId" class="btn btn-danger ml-2"
+                               onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này không?')">
+                                <i class="fa fa-trash"></i> Xóa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

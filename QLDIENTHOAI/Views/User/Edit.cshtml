@@ -1,0 +1,183 @@
+@model QLDIENTHOAI.Models.EditUserViewModel
+@using QLDIENTHOAI.Models
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Người Dùng";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">
+                    <i class="fa fa-edit mr-2"></i>
+                    Chỉnh Sửa Thông Tin Người Dùng
+                </h4>
+                <p class="card-category">Cập nhật thông tin người dùng: @Model.FullName</p>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="UserId" />
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="FullName" class="control-label"></label>
+                                <input asp-for="FullName" class="form-control" placeholder="Nhập họ tên đầy đủ" />
+                                <span asp-validation-for="FullName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Email" class="control-label"></label>
+                                <input asp-for="Email" class="form-control" placeholder="Nhập địa chỉ email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Phone" class="control-label"></label>
+                                <input asp-for="Phone" class="form-control" placeholder="Nhập số điện thoại" />
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Ngaysinh" class="control-label"></label>
+                                <input asp-for="Ngaysinh" class="form-control" type="date" />
+                                <span asp-validation-for="Ngaysinh" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="GioiTinh" class="control-label"></label>
+                                <select asp-for="GioiTinh" class="form-control">
+                                    <option value="">Chọn giới tính</option>
+                                    <option value="true">Nam</option>
+                                    <option value="false">Nữ</option>
+                                </select>
+                                <span asp-validation-for="GioiTinh" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Anh" class="control-label"></label>
+                                <input asp-for="Anh" class="form-control" placeholder="Nhập link ảnh đại diện" />
+                                <span asp-validation-for="Anh" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label asp-for="Diachi" class="control-label"></label>
+                                <input asp-for="Diachi" class="form-control" placeholder="Nhập địa chỉ" />
+                                <span asp-validation-for="Diachi" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="Password" class="control-label">Mật khẩu mới (tùy chọn)</label>
+                                <input asp-for="Password" class="form-control" type="password" placeholder="Để trống nếu không muốn thay đổi mật khẩu" />
+                                <small class="form-text text-muted">
+                                    <i class="fa fa-info-circle"></i> Bỏ trống nếu không muốn thay đổi mật khẩu
+                                </small>
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+                        </div>
+                        @{
+                            var isAdmin = Context.IsAdmin();
+                        }
+                        @if (isAdmin)
+                        {
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="LoaiNguoiDung" class="control-label">
+                                        <i class="fa fa-user-tag"></i> Loại Người Dùng
+                                    </label>
+                                    <select asp-for="LoaiNguoiDung" class="form-control" id="loaiNguoiDungSelect">
+                                        <option value="">-- Chọn loại người dùng --</option>
+                                        <option value="Chi xem">Chỉ xem</option>
+                                        <option value="Nhan vien">Nhân viên</option>
+                                        <option value="Admin">Quản trị viên</option>
+                                    </select>
+                                    <small class="form-text text-muted" id="roleDescription">
+                                        <i class="fa fa-info-circle"></i> Chỉ Admin mới có thể thay đổi quyền hạn người dùng
+                                    </small>
+                                    <span asp-validation-for="LoaiNguoiDung" class="text-danger"></span>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">
+                                        <i class="fa fa-user-tag"></i> Loại Người Dùng
+                                    </label>
+                                    <input type="text" class="form-control" value="@Model.LoaiNguoiDung" readonly />
+                                    <input type="hidden" asp-for="LoaiNguoiDung" />
+                                    <small class="form-text text-muted">
+                                        <i class="fa fa-lock"></i> Chỉ Admin mới có thể thay đổi quyền hạn
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Quay Lại
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save"></i> Cập Nhật
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            // Role description functionality cho Edit form
+            $('#loaiNguoiDungSelect').on('change', function() {
+                var selectedValue = $(this).val();
+                var description = '';
+                
+                switch(selectedValue) {
+                    case 'Chi xem':
+                        description = '<i class="fa fa-eye text-info"></i> <strong>Chỉ xem:</strong> Chỉ được xem danh sách sản phẩm, không thể chỉnh sửa';
+                        break;
+                    case 'Nhan vien':
+                        description = '<i class="fa fa-user text-warning"></i> <strong>Nhân viên:</strong> Thêm/sửa sản phẩm, xem kho, không quản lý người dùng';
+                        break;
+                    case 'Admin':
+                        description = '<i class="fa fa-crown text-danger"></i> <strong>Quản trị viên:</strong> Toàn quyền - thêm/sửa/xóa sản phẩm, quản lý người dùng, xem thống kê';
+                        break;
+                    default:
+                        description = '<i class="fa fa-info-circle"></i> Chỉ Admin mới có thể thay đổi quyền hạn người dùng';
+                }
+                
+                $('#roleDescription').html(description);
+            });
+        });
+    </script>
+}

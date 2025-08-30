@@ -1,0 +1,87 @@
+@model QLDIENTHOAI.Models.NguoiDung
+
+@{
+    ViewData["Title"] = "Xác Nhận Xóa Người Dùng";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-danger">
+                <h4 class="card-title text-white">
+                    <i class="fa fa-exclamation-triangle mr-2"></i>
+                    Xác Nhận Xóa Người Dùng
+                </h4>
+                <p class="card-category text-white">Bạn có chắc chắn muốn xóa người dùng này không?</p>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fa fa-warning"></i>
+                    <strong>Cảnh báo:</strong> Hành động này không thể hoàn tác. Tất cả dữ liệu liên quan đến người dùng này sẽ bị xóa vĩnh viễn.
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="profile-image">
+                            @if (!string.IsNullOrEmpty(Model.Anh))
+                            {
+                                <img src="@Model.Anh" class="img-fluid rounded-circle" alt="@Model.FullName" 
+                                     style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #dc3545;">
+                            }
+                            else
+                            {
+                                <img src="~/img/avatar.png" class="img-fluid rounded-circle" alt="@Model.FullName"
+                                     style="width: 120px; height: 120px; object-fit: cover; border: 3px solid #dc3545;">
+                            }
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Họ Tên:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.FullName)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Email:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.Email)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Số Điện Thoại:</label>
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.Phone)</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label font-weight-bold">Ngày Sinh:</label>
+                                    <p class="form-control-static">@Model.Ngaysinh.ToString("dd/MM/yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="UserId" />
+                    <div class="form-group mt-4">
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Hủy Bỏ
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fa fa-trash"></i> Xác Nhận Xóa
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

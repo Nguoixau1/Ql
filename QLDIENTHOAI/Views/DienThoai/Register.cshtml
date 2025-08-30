@@ -1,0 +1,483 @@
+@model QLDIENTHOAI.Models.NguoiDung
+@{
+    ViewData["Title"] = "Dang Ky - He Thong Quan Ly San Pham Dien Thoai";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(102, 126, 234, 0.05), transparent);
+            animation: rotate 6s linear infinite;
+            pointer-events: none;
+        }
+        
+        /* Keyframes for rotating animation */
+        @@keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .register-header i {
+            font-size: 60px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .register-header h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .register-header p {
+            color: #666;
+            font-size: 16px;
+            margin: 0;
+        }
+        
+        .form-section {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .form-group label i {
+            color: #667eea;
+            margin-right: 5px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .register-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .register-btn:hover::before {
+            left: 100%;
+        }
+        
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .login-question {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .login-text {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .login-text:hover {
+            color: #5a6fd8;
+        }
+        
+        .back-to-home {
+            text-align: center;
+            margin-top: 15px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .back-to-home a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+        
+        .back-to-home a:hover {
+            color: #5a6fd8;
+        }
+        
+        #roleDescription {
+            margin-top: 8px;
+            padding: 10px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-size: 13px;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+            min-height: 20px;
+        }
+        
+        select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            padding-right: 40px;
+            min-height: 48px;
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        select.form-control option {
+            padding: 8px 12px;
+            background: white;
+            color: #333;
+        }
+        
+        select.form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .select-wrapper {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+        
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #667eea;
+            font-size: 14px;
+            z-index: 1;
+        }
+        
+        .select-wrapper:hover::after {
+            color: #5a6fd8;
+        }
+        
+        .text-danger {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .divider {
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .divider span {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 15px;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* Media queries for responsive design */
+        @@media (max-width: 768px) {
+            .register-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+            
+            .register-header h1 {
+                font-size: 24px;
+            }
+            
+            .register-header i {
+                font-size: 50px;
+            }
+            
+            .form-control {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-header">
+            <i class="fas fa-user-plus"></i>
+            <h1>Đăng Ký Tài Khoản</h1>
+            <p>Tạo tài khoản mới để quản lý sản phẩm điện thoại</p>
+        </div>
+        
+        <div class="form-section">
+            <form asp-action="Register" asp-controller="DienThoai">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="FullName" class="control-label">
+                                <i class="fas fa-user"></i>
+                                Họ Tên
+                            </label>
+                            <input asp-for="FullName" type="text" class="form-control" placeholder="Nhập họ tên đầy đủ">
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Ngaysinh" class="control-label">
+                                <i class="fas fa-calendar"></i>
+                                Ngày Sinh
+                            </label>
+                            <input asp-for="Ngaysinh" type="date" class="form-control" />
+                            <span asp-validation-for="Ngaysinh" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="GioiTinh" class="control-label">
+                                <i class="fas fa-venus-mars"></i>
+                                Giới Tính
+                            </label>
+                            <div class="select-wrapper">
+                                <select asp-for="GioiTinh" class="form-control">
+                                    <option value="">Chọn giới tính</option>
+                                    <option value="true">Nam</option>
+                                    <option value="false">Nữ</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="GioiTinh" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Phone" class="control-label">
+                                <i class="fas fa-phone"></i>
+                                Điện Thoại
+                            </label>
+                            <input asp-for="Phone" type="text" class="form-control" placeholder="Nhập số điện thoại">
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Diachi" class="control-label">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Địa Chỉ
+                    </label>
+                    <input asp-for="Diachi" type="text" class="form-control" placeholder="Nhập địa chỉ" />
+                    <span asp-validation-for="Diachi" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label">
+                        <i class="fas fa-envelope"></i>
+                        Email
+                    </label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="Nhập địa chỉ email">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Password" class="control-label">
+                                <i class="fas fa-lock"></i>
+                                Mật Khẩu
+                            </label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Nhập mật khẩu">
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ConfirmPassword" class="control-label">
+                                <i class="fas fa-lock"></i>
+                                Nhập Lại Mật Khẩu
+                            </label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu">
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="LoaiNguoiDung" class="control-label">
+                        <i class="fas fa-user-tag"></i>
+                        Loại Người Dùng
+                    </label>
+                    <div class="select-wrapper">
+                        <select asp-for="LoaiNguoiDung" class="form-control" id="loaiNguoiDungSelect">
+                            <option value="">-- Chọn loại người dùng --</option>
+                            <option value="Chi xem">Chỉ xem</option>
+                            <option value="Nhan vien">Nhân viên</option>
+                            <option value="Admin">Quản trị viên</option>
+                        </select>
+                    </div>
+                    <small class="form-text text-muted" id="roleDescription">
+                        Vui lòng chọn loại người dùng để xem mô tả quyền hạn
+                    </small>
+                    <span asp-validation-for="LoaiNguoiDung" class="text-danger"></span>
+                </div>
+                
+                <button type="submit" class="register-btn">
+                    <i class="fas fa-user-plus"></i>
+                    Đăng Ký
+                </button>
+                
+                <div class="divider">
+                    <span>hoặc</span>
+                </div>
+                
+                <p class="login-question">
+                    <span>Bạn đã có tài khoản? </span>
+                    <a asp-action="Login" asp-controller="DienThoai" class="login-text">Đăng nhập ngay</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.form-control').on('focus', function() {
+                $(this).siblings('label').find('i').css('color', '#667eea');
+            }).on('blur', function() {
+                $(this).siblings('label').find('i').css('color', '#667eea');
+            });
+            
+            $('#loaiNguoiDungSelect').on('change', function() {
+                var selectedValue = $(this).val();
+                var description = '';
+                
+                switch(selectedValue) {
+                    case 'Chi xem':
+                        description = '<strong>Chỉ xem:</strong> Chỉ được xem danh sách sản phẩm, không thể chỉnh sửa';
+                        break;
+                    case 'Nhan vien':
+                        description = '<strong>Nhân viên:</strong> Thêm/sửa sản phẩm, xem kho, không quản lý người dùng';
+                        break;
+                    case 'Admin':
+                        description = '<strong>Quản trị viên:</strong> Toàn quyền - thêm/sửa/xóa sản phẩm, quản lý người dùng, xem thống kê';
+                        break;
+                    default:
+                        description = 'Vui lòng chọn loại người dùng để xem mô tả quyền hạn';
+                }
+                
+                $('#roleDescription').html(description);
+            });
+            
+            $('.register-btn').on('click', function() {
+                $(this).addClass('loading');
+            });
+        });
+    </script>
+</body>
+</html>

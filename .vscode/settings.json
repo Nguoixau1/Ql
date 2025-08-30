@@ -1,0 +1,6 @@
+{
+    "workbench.tree.renderIndentGuides": "always",
+    "explorer.fileNesting.enabled": true,
+    "dotnet.preferCSharpExtension": true,
+    "omnisharp.useModernNet": true
+}

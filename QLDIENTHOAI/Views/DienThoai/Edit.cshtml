@@ -1,0 +1,222 @@
+﻿@model QLDIENTHOAI.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Sản Phẩm";
+}
+
+<style>
+    .img-sanpham {
+        width: 300px;
+        height: 400px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        object-fit: cover;
+    }
+    
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .form-group label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+    
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+        color: white;
+        border-radius: 12px 12px 0 0;
+        padding: 20px;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn-secondary {
+        background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn-info {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-info:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .preview-container {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    <i class="fas fa-edit mr-2"></i>
+                    Chỉnh Sửa Sản Phẩm Điện Thoại
+                </h4>
+                <p class="card-category mb-0">Cập nhật thông tin chi tiết của sản phẩm</p>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="IDSanPham" />
+                            
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="TenSP" class="control-label">
+                                        <i class="fas fa-mobile-alt mr-1"></i>
+                                        Tên Sản Phẩm
+                                    </label>
+                                    <input asp-for="TenSP" class="form-control" placeholder="Nhập tên sản phẩm" />
+                                    <span asp-validation-for="TenSP" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="NhaSX" class="control-label">
+                                        <i class="fas fa-industry mr-1"></i>
+                                        Nhà Sản Xuất
+                                    </label>
+                                    <input asp-for="NhaSX" class="form-control" placeholder="Nhập nhà sản xuất" />
+                                    <span asp-validation-for="NhaSX" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Mota" class="control-label">
+                                    <i class="fas fa-align-left mr-1"></i>
+                                    Mô Tả
+                                </label>
+                                <textarea asp-for="Mota" class="form-control" rows="4" placeholder="Nhập mô tả chi tiết về sản phẩm"></textarea>
+                                <span asp-validation-for="Mota" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="GiaBan" class="control-label">
+                                        <i class="fas fa-dollar-sign mr-1"></i>
+                                        Giá Bán (VNĐ)
+                                    </label>
+                                    <input asp-for="GiaBan" class="form-control" placeholder="Nhập giá bán" />
+                                    <span asp-validation-for="GiaBan" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="TonKho" class="control-label">
+                                        <i class="fas fa-boxes mr-1"></i>
+                                        Tồn Kho
+                                    </label>
+                                    <input asp-for="TonKho" class="form-control" placeholder="Nhập số lượng tồn kho" />
+                                    <span asp-validation-for="TonKho" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label asp-for="PhanLoai" class="control-label">
+                                        <i class="fas fa-tags mr-1"></i>
+                                        Loại Sản Phẩm
+                                    </label>
+                                    <select asp-for="PhanLoai" class="form-control">
+                                        <option value="">Chọn Loại Hàng</option>
+                                        <option value="LikeNew - 99%">LikeNew - 99%</option>
+                                        <option value="New - FullBox">New - FullBox</option>
+                                    </select>
+                                    <span asp-validation-for="PhanLoai" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="Anh" class="control-label">
+                                    <i class="fas fa-image mr-1"></i>
+                                    Link Ảnh Sản Phẩm
+                                </label>
+                                <input asp-for="Anh" id="input_img_sanpham" class="form-control" placeholder="Nhập link ảnh sản phẩm" />
+                                <span asp-validation-for="Anh" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary btn-round">
+                                    <i class="fas fa-save mr-1"></i>
+                                    Cập Nhật Sản Phẩm
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary btn-round">
+                                    <i class="fas fa-arrow-left mr-1"></i>
+                                    Quay Lại
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="preview-container">
+                                <h5 class="text-center mb-3">
+                                    <i class="fas fa-eye mr-1"></i>
+                                    Xem Trước Ảnh
+                                </h5>
+                                <img id="anhSP" class="img-sanpham" src="@Model.Anh" />
+                                <br><br>
+                                <button type="button" class="btn btn-info btn-round" onclick="loadImage()">
+                                    <i class="fas fa-sync-alt mr-1"></i>
+                                    Load Ảnh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+<script>
+    function loadImage() {
+        document.getElementById("anhSP").src = document.getElementById("input_img_sanpham").value;
+    }
+</script>

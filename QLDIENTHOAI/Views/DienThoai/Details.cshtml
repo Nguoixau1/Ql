@@ -1,0 +1,302 @@
+﻿@model QLDIENTHOAI.Models.SanPham
+
+@{
+    ViewData["Title"] = "Chi Tiết Sản Phẩm";
+}
+
+<style>
+    .product-image {
+        width: 100%;
+        max-width: 400px;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+    
+    .product-image:hover {
+        transform: scale(1.05);
+    }
+    
+    .detail-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: none;
+        overflow: hidden;
+    }
+    
+    .detail-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .detail-header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+    }
+    
+    .detail-info {
+        padding: 30px;
+    }
+    
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .info-row:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        color: #495057;
+        display: flex;
+        align-items: center;
+    }
+    
+    .info-label i {
+        margin-right: 10px;
+        color: #667eea;
+        width: 20px;
+    }
+    
+    .info-value {
+        font-weight: 500;
+        color: #212529;
+    }
+    
+    .price-value {
+        color: #28a745;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    
+    .stock-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .stock-available {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .stock-low {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .stock-out {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .category-badge {
+        background: #e3f2fd;
+        color: #1565c0;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .manufacturer-badge {
+        background: #f3e5f5;
+        color: #7b1fa2;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .description-box {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 10px 0;
+        border-left: 4px solid #667eea;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    
+    .btn-edit {
+        background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(255, 193, 7, 0.3);
+        color: white;
+    }
+    
+    .btn-delete {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+        color: white;
+    }
+    
+    .btn-back {
+        background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-back:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+        color: white;
+    }
+    
+    .image-container {
+        text-align: center;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="detail-card">
+            <div class="detail-header">
+                <h1>
+                    <i class="fas fa-info-circle"></i>
+                    Chi Tiết Sản Phẩm
+                </h1>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="detail-info">
+                        <div class="info-row">
+                            <div class="info-label">
+                                <i class="fas fa-mobile-alt"></i>
+                                Tên Sản Phẩm
+                            </div>
+                            <div class="info-value">@Model.TenSP</div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">
+                                <i class="fas fa-industry"></i>
+                                Nhà Sản Xuất
+                            </div>
+                            <div class="info-value">
+                                <span class="manufacturer-badge">@Model.NhaSX</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">
+                                <i class="fas fa-tags"></i>
+                                Phân Loại
+                            </div>
+                            <div class="info-value">
+                                <span class="category-badge">@Model.PhanLoai</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">
+                                <i class="fas fa-dollar-sign"></i>
+                                Giá Bán
+                            </div>
+                            <div class="info-value price-value">@Model.GiaBan.ToString("N0") VNĐ</div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">
+                                <i class="fas fa-boxes"></i>
+                                Tồn Kho
+                            </div>
+                            <div class="info-value">
+                                @if (Model.TonKho > 10)
+                                {
+                                    <span class="stock-badge stock-available">@Model.TonKho sản phẩm</span>
+                                }
+                                else if (Model.TonKho > 0)
+                                {
+                                    <span class="stock-badge stock-low">@Model.TonKho sản phẩm (Sắp hết)</span>
+                                }
+                                else
+                                {
+                                    <span class="stock-badge stock-out">Hết hàng</span>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="info-row">
+                            <div class="info-label">
+                                <i class="fas fa-align-left"></i>
+                                Mô Tả
+                            </div>
+                        </div>
+                        <div class="description-box">
+                            @Model.Mota
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <a asp-action="Edit" asp-route-id="@Model.IDSanPham" class="btn btn-edit">
+                                <i class="fas fa-edit"></i> Chỉnh Sửa
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.IDSanPham" class="btn btn-delete" 
+                               onclick="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')">
+                                <i class="fas fa-trash"></i> Xóa
+                            </a>
+                            <a asp-action="Index" class="btn btn-back">
+                                <i class="fas fa-arrow-left"></i> Quay Lại
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="image-container">
+                        <h5 class="mb-3">
+                            <i class="fas fa-image"></i>
+                            Hình Ảnh Sản Phẩm
+                        </h5>
+                        <img src="@Model.Anh" alt="@Model.TenSP" class="product-image" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
